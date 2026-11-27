@@ -11,6 +11,7 @@ The PC and robot communicate via the [UR Client Library](https://github.com/Univ
 Install and set up the URCaps:
 1. [`External Control URCap`](https://docs.universal-robots.com/Universal_Robots_ROS_Documentation/rolling/doc/ur_client_library/doc/setup/robot_setup.html#urcap-installation)
 2. [`Robotiq Gripper URCap`](https://blog.robotiq.com/knowledge/how-to-install-or-uninstall-a-urcap)
+3. [`Tool Communication URCap`](https://github.com/UniversalRobots/Universal_Robots_ToolComm_Forwarder_URCap)
 
 
 ### 1.2 PC
@@ -74,6 +75,7 @@ ros2 launch ur_robot_driver ur_control.launch.py \
     ur_type:=ur3e \
     headless_mode:=True \
     launch_dashboard_client:=True \
+    use_tool_communication:=true \
     launch_rviz:=false \
     robot_ip:=192.168.56.101
 ```
@@ -89,6 +91,8 @@ ros2 service call /dashboard_client/brake_release std_srvs/srv/Trigger
 # engage breaks and stop robot
 ros2 service call /dashboard_client/power_off std_srvs/srv/Trigger
 ```
+
+With `use_tool_communication:=true`, the tool interface will be available on `/tmp/ttyUR`.
 
 To send joint trajectories to the robot, the `joint_trajectory_controller` needs to be active.
 
@@ -122,6 +126,12 @@ You are now able to command the robot using the `ur_manipulator` planning group:
 
 
 ### 2.4 Gripper
+
+TODO:
+```sh
+ros2 launch robotiq_description robotiq_control.launch.py com_port:=/tmp/ttyUR
+```
+
 
 To control the Robotiq 2F-140 gripper, install the `robotiq_2f_urcap_adapter` package: from:
 https://github.com/mul-cps/robotiq_2f_urcap_adapter/tree/use_std_msg
