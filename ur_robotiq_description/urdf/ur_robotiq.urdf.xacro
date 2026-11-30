@@ -21,6 +21,8 @@
   <xacro:arg name="output_recipe_filename" default=""/>
   <xacro:arg name="input_recipe_filename" default=""/>
 
+  <xacro:arg name="robotiq_com_port" default="/tmp/ttyUR" />
+
   <link name="world" />
 
   <!-- robot -->
@@ -46,6 +48,7 @@
     use_mock_hardware="$(arg use_mock_hardware)"
     mock_sensor_commands="$(arg mock_sensor_commands)"
     headless_mode="$(arg headless_mode)"
+    use_tool_communication="true"
     robot_ip="$(arg robot_ip)"
     script_filename="$(arg script_filename)"
     output_recipe_filename="$(arg output_recipe_filename)"
@@ -55,21 +58,23 @@
 
   <!-- gripper -->
   <xacro:property name="gripper_type" value="$(arg gripper_type)" />
-  <xacro:if value="${gripper_type == 'robotiq_2f_85'}">
+  <xacro:include filename="$(find robotiq_description)/urdf/$(arg gripper_type)_macro.urdf.xacro" />
+
+  <!-- <xacro:if value="${gripper_type == 'robotiq_2f_85'}">
     <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_85_macro.urdf.xacro" />
   </xacro:if>
   <xacro:if value="${gripper_type == 'robotiq_2f_140'}">
     <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_140_macro.urdf.xacro" />
-  </xacro:if>
+  </xacro:if> -->
 
   <xacro:robotiq_gripper
     name="RobotiqGripperHardwareInterface"
     prefix="$(arg tf_prefix)"
     parent="$(arg tf_prefix)tool0"
-    include_ros2_control="false"
+    include_ros2_control="true"
     use_fake_hardware="$(arg use_fake_hardware)"
+    com_port="$(arg robotiq_com_port)"
   >
     <origin />
   </xacro:robotiq_gripper>
-
 </robot>

@@ -10,8 +10,7 @@ The PC and robot communicate via the [UR Client Library](https://github.com/Univ
 
 Install and set up the URCaps:
 1. [`External Control URCap`](https://docs.universal-robots.com/Universal_Robots_ROS_Documentation/rolling/doc/ur_client_library/doc/setup/robot_setup.html#urcap-installation)
-2. [`Robotiq Gripper URCap`](https://blog.robotiq.com/knowledge/how-to-install-or-uninstall-a-urcap)
-3. [`Tool Communication URCap`](https://github.com/UniversalRobots/Universal_Robots_ToolComm_Forwarder_URCap)
+2. [`Tool Communication URCap`](https://github.com/UniversalRobots/Universal_Robots_ToolComm_Forwarder_URCap)
 
 
 ### 1.2 PC
@@ -42,12 +41,12 @@ Install the [Universal_Robots ROS 2 driver](https://github.com/UniversalRobots/U
 sudo apt install ros-lyrical-ur
 ```
 
-Install the [`robotiq_2f_urcap_adapter` package](https://github.com/mul-cps/robotiq_2f_urcap_adapter/tree/use_std_msg):
+<!-- Install the [`robotiq_2f_urcap_adapter` package](https://github.com/mul-cps/robotiq_2f_urcap_adapter/tree/use_std_msg):
 ```sh
-echo "deb [trusted=yes] https://raw.githubusercontent.com/mul-cps/robotiq_2f_urcap_adapter/resolute-lyrical-amd64/ ./" | sudo tee /etc/apt/sources.list.d/mul-cps_robotiq_2f_urcap_adapter-resolute-lyrical-amd64.list
+echo "deb [trusted=yes] https://raw.githubusercontent.com/mul-cps/ur_robotiq/resolute-lyrical-amd64/ ./" | sudo tee /etc/apt/sources.list.d/mul-cps_ur_robotiq-resolute-lyrical-amd64.list
 sudo apt update
 sudo apt install ros-lyrical-robotiq-2f-urcap-adapter
-```
+``` -->
 
 
 ## 2. Usage

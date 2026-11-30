@@ -10,17 +10,18 @@
     <arg name="description_file" value="$(find-pkg-share ur_robotiq_description)/urdf/ur_robotiq.urdf.xacro" />
     <arg name="headless_mode" value="true" />
     <arg name="launch_dashboard_client" value="true" />
+    <arg name="use_tool_communication" value="true" />
     <arg name="launch_rviz" value="false" />
   </include>
 
-  <include file="$(find-pkg-share ur_robotiq_bringup)/launch/ur_moveit.launch.py">
+  <!-- <include file="$(find-pkg-share ur_robotiq_bringup)/launch/ur_moveit.launch.py">
     <arg name="launch_rviz" value="true" />
     <arg name="srdf_file" value="$(find-pkg-share ur_robotiq_description)/srdf/ur_robotiq.srdf.xacro" />
-  </include>
+  </include> -->
 
-  <include
+  <!-- <include
     file="$(find-pkg-share robotiq_2f_urcap_adapter)/launch/robotiq_2f140_urcap_adapter_launch.py"
     unless="$(var use_mock_hardware)">
     <arg name="robot_ip" value="$(var robot_ip)" />
-  </include>
+  </include> -->
 </launch>
