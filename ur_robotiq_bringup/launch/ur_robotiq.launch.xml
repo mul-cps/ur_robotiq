@@ -8,6 +8,7 @@
     <arg name="robot_ip" value="$(var robot_ip)" />
     <arg name="use_mock_hardware" value="$(var use_mock_hardware)" />
     <arg name="description_file" value="$(find-pkg-share ur_robotiq_description)/urdf/ur_robotiq.urdf.xacro" />
+    <arg name="controllers_file" value="$(find-pkg-share ur_robotiq_description)/config/ur_robotiq_controllers.yaml" />
     <!-- <arg name="headless_mode" value="true" /> -->
     <arg name="launch_dashboard_client" value="true" />
     <arg name="use_tool_communication" value="true" />
