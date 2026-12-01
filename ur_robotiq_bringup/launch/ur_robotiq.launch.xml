@@ -13,7 +13,27 @@
     <arg name="launch_dashboard_client" value="true" />
     <arg name="use_tool_communication" value="true" />
     <arg name="launch_rviz" value="false" />
+    <!-- see robotiq_description/gripper_models.py -->
+    <arg name="gripper_joint" value="finger_joint" />
+    <arg name="gripper_goal_tolerance" value="0.02" />
   </include>
+
+  <!-- <node
+    pkg="controller_manager"
+    exec="spawner"
+    name="robotiq_controllers_spawner"
+    args="robotiq_gripper_controller robotiq_activation_controller robotiq_gripper_status_broadcaster robotiq_normalized_position_broadcaster"
+  /> -->
+
+  <node
+    pkg="controller_manager"
+    exec="spawner"
+    name="robotiq_controllers_spawner"
+    args="
+      --param-file $(find-pkg-share ur_robotiq_description)/config/ur_robotiq_controllers.yaml
+      robotiq_gripper_status_broadcaster robotiq_normalized_position_broadcaster
+      "
+  />
 
   <!-- <include file="$(find-pkg-share ur_robotiq_bringup)/launch/ur_moveit.launch.py">
     <arg name="launch_rviz" value="true" />
@@ -24,5 +44,10 @@
     file="$(find-pkg-share robotiq_2f_urcap_adapter)/launch/robotiq_2f140_urcap_adapter_launch.py"
     unless="$(var use_mock_hardware)">
     <arg name="robot_ip" value="$(var robot_ip)" />
+  </include> -->
+
+  <!-- <include file="$(find-pkg-share robotiq_description)/launch/robotiq_control.launch.py">
+    <arg name="com_port" value="/tmp/ttyUR"/>
+    <arg name="gripper_model" value="2f_140"/>
   </include> -->
 </launch>
