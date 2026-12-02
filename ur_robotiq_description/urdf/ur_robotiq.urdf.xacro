@@ -54,13 +54,7 @@
   />
 
   <!-- gripper -->
-  <xacro:property name="gripper_type" value="$(arg gripper_type)" />
-  <xacro:if value="${gripper_type == 'robotiq_2f_85'}">
-    <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_85_macro.urdf.xacro" />
-  </xacro:if>
-  <xacro:if value="${gripper_type == 'robotiq_2f_140'}">
-    <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_140_macro.urdf.xacro" />
-  </xacro:if>
+  <xacro:include filename="$(find robotiq_description)/urdf/$(arg gripper_type)_macro.urdf.xacro" />
 
   <xacro:robotiq_gripper
     name="RobotiqGripperHardwareInterface"
