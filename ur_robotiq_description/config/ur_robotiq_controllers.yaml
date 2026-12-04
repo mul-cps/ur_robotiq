@@ -220,21 +220,21 @@ gravity_update_controller:
 
 robotiq_gripper_controller:
   ros__parameters:
-    joint: $(var gripper_joint)
+    joint: finger_joint
 
     # Enable effort control (replacement for use_effort_interface)
-    max_effort_interface: "$(var gripper_joint)/set_gripper_max_effort"
+    max_effort_interface: "finger_joint/set_gripper_max_effort"
     max_effort: 50.0   # TODO tune
 
     # Enable velocity/speed control (replacement for use_speed_interface)
-    max_velocity_interface: "$(var gripper_joint)/set_gripper_max_velocity"
+    max_velocity_interface: "finger_joint/set_gripper_max_velocity"
     max_velocity: 0.5    # TODO tune
 
     # Optional (recommended)
     state_interfaces: ["position", "velocity"]
     allow_stalling: true
     stall_timeout: 0.05
-    goal_tolerance: $(var gripper_goal_tolerance)
+    goal_tolerance: 0.02
     # Hz; how often a decided goal is relayed to the client (stock: 20).
     action_monitor_rate: 100.0
     use_object_status: true
