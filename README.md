@@ -178,6 +178,10 @@ This launch file can be used with `use_mock_hardware:=true` to launch a `mock_co
 ros2 launch ur_robotiq_bringup ur_robotiq.launch.xml use_mock_hardware:=true
 ```
 
+To launch the Robotiq controllers:
+```sh
+ros2 launch ur_robotiq_bringup robotiq.launch.xml
+```
 
 ## 3. Calibration
 
