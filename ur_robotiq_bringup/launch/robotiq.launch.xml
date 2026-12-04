@@ -1,0 +1,11 @@
+<launch>
+  <node
+    pkg="controller_manager"
+    exec="spawner"
+    name="robotiq_controllers_spawner"
+    args="
+      --param-file $(find-pkg-share ur_robotiq_description)/config/ur_robotiq_controllers.yaml
+      robotiq_gripper_status_broadcaster robotiq_normalized_position_broadcaster robotiq_gripper_controller robotiq_activation_controller
+      "
+  />
+</launch>
