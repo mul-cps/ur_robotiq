@@ -75,11 +75,19 @@ ros2 launch ur_robot_driver ur_control.launch.py \
     headless_mode:=True \
     launch_dashboard_client:=True \
     use_tool_communication:=true \
+    tool_voltage:=24 \
     launch_rviz:=false \
     robot_ip:=192.168.56.101
 ```
 
 Since we set `headless_mode:=True`, the `External Control URCap` will start automatically.
+
+You may see a message `Cannot connect to the Robotiq gripper on /tmp/ttyUR at 115200 bps` on the screen. In this case, start the `RobotiqGripperHardwareInterface` manually:
+```sh
+ros2 control set_hardware_component_state 'RobotiqGripperHardwareInterface' active
+```
+
+To verify, `ros2 control list_hardware_components` should list the plugins `ur_robot_driver/URPositionHardwareInterface` and `robotiq_driver/RobotiqGripperHardwareInterface` with `label=active`.
 
 With `launch_dashboard_client:=True` we are able to start and stop the robot via service calls:
 ```sh
