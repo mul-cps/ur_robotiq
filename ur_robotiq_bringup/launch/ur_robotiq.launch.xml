@@ -39,10 +39,10 @@
       "
   />
 
-  <!-- <include file="$(find-pkg-share ur_robotiq_bringup)/launch/ur_moveit.launch.py">
+  <include file="$(find-pkg-share ur_robotiq_bringup)/launch/ur_moveit.launch.py">
     <arg name="launch_rviz" value="true" />
     <arg name="srdf_file" value="$(find-pkg-share ur_robotiq_description)/srdf/ur_robotiq.srdf.xacro" />
-  </include> -->
+  </include>
 
   <!-- <include
     file="$(find-pkg-share robotiq_2f_urcap_adapter)/launch/robotiq_2f140_urcap_adapter_launch.py"
