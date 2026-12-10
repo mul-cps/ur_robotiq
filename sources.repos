@@ -1,9 +1,15 @@
 repositories:
+  # UR
+  src/Universal_Robots_ROS2_Driver:
+    type: git
+    url: https://github.com/mul-cps/Universal_Robots_ROS2_Driver.git
+    version: hwif_relay
+
   # Robotiq Gripper
   src/robotiq-ros:
     type: git
     url: https://github.com/robotiq/robotiq-ros.git
-    version: v1.4.0
+    version: v1.4.1
   src/robotiq_2f_urcap_adapter:
     type: git
     url: https://github.com/mul-cps/robotiq_2f_urcap_adapter.git
