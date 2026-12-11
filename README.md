@@ -151,12 +151,12 @@ Those values must be in the valid range for the gripper, i.e. the Robotiq 2F-140
 
 This repo contains launch files for conveniently starting all nodes at once:
 ```sh
-ros2 launch ur_robotiq_bringup ur_robotiq.launch.xml
+ros2 launch ur_robotiq_bringup ur_robotiq.launch.py
 ```
 
 This launch file can be used with `use_mock_hardware:=true` to launch a `mock_components/GenericSystem` without a real robot and test MoveIt:
 ```sh
-ros2 launch ur_robotiq_bringup ur_robotiq.launch.xml use_mock_hardware:=true
+ros2 launch ur_robotiq_bringup ur_robotiq.launch.py use_mock_hardware:=true
 ```
 
 
