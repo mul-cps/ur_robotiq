@@ -1,0 +1,29 @@
+Format: 1.8
+Date: Tue, 24 Nov 2026 00:00:00 -0000
+Source: ros-lyrical-robotiq-tsf
+Binary: ros-lyrical-robotiq-tsf
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.44
+Distribution: resolute
+Urgency: high
+Maintainer: "Robotiq" <ros@robotiq.com>
+Changed-By: "Robotiq" <ros@robotiq.com>
+Description:
+ ros-lyrical-robotiq-tsf - ROS 2 tactile sensing package for the Robotiq TSF-85 (Humble, Jaz
+Changes:
+ ros-lyrical-robotiq-tsf (1.4.1-2026.12.11.16.44) resolute; urgency=high
+ .
+   * First release on the ROS build farm. Earlier releases: https://github.com/robotiq/robotiq-ros/releases
+Checksums-Sha1:
+ 9030071c46289eb610844fd40d859fea70f29c22 6800838 ros-lyrical-robotiq-tsf-dbgsym_1.4.1-2026.12.11.16.44_amd64.ddeb
+ 76ab465cfa010113792ea74bcb78b1152c4ff932 18916 ros-lyrical-robotiq-tsf_1.4.1-2026.12.11.16.44_amd64.buildinfo
+ 9c35763a44328c5e1ee3873715df7a776407e788 430500 ros-lyrical-robotiq-tsf_1.4.1-2026.12.11.16.44_amd64.deb
+Checksums-Sha256:
+ 4b45e5cb5ffa413e97c7a7cf4adb0a4277bcc523a85105598aa920474401ffd2 6800838 ros-lyrical-robotiq-tsf-dbgsym_1.4.1-2026.12.11.16.44_amd64.ddeb
+ c48f19f9854222fe7468204a3b6c7eed0a75d0a260e6b95f82c1e9ea2d851335 18916 ros-lyrical-robotiq-tsf_1.4.1-2026.12.11.16.44_amd64.buildinfo
+ c655076085301b413d38fe32eada825d1021fd3c139925a99c6efa8c0dc386fc 430500 ros-lyrical-robotiq-tsf_1.4.1-2026.12.11.16.44_amd64.deb
+Files:
+ 0253301d86aea9b6256fd34c9ff54c66 6800838 debug optional ros-lyrical-robotiq-tsf-dbgsym_1.4.1-2026.12.11.16.44_amd64.ddeb
+ 4da5b90b96e979422c527c402ab6dfc3 18916 misc optional ros-lyrical-robotiq-tsf_1.4.1-2026.12.11.16.44_amd64.buildinfo
+ dbe2a2c5c4ac089a9e46dfa7d54e3c8e 430500 misc optional ros-lyrical-robotiq-tsf_1.4.1-2026.12.11.16.44_amd64.deb

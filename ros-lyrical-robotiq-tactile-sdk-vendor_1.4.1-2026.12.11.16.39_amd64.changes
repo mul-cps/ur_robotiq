@@ -1,0 +1,29 @@
+Format: 1.8
+Date: Tue, 24 Nov 2026 00:00:00 -0000
+Source: ros-lyrical-robotiq-tactile-sdk-vendor
+Binary: ros-lyrical-robotiq-tactile-sdk-vendor
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.39
+Distribution: resolute
+Urgency: high
+Maintainer: "Robotiq" <ros@robotiq.com>
+Changed-By: "Robotiq" <ros@robotiq.com>
+Description:
+ ros-lyrical-robotiq-tactile-sdk-vendor - Builds the Robotiq tactile sensors C++ SDK (github.com/robotiq/ro
+Changes:
+ ros-lyrical-robotiq-tactile-sdk-vendor (1.4.1-2026.12.11.16.39) resolute; urgency=high
+ .
+   * Builds robotiq-sdk v3.2.0, whose TSF-85 SDK uses the grippers' serial transport instead of libserialport. The ``libserialport-dev`` dependency is gone, so the package also installs on RHEL 8.
+Checksums-Sha1:
+ 52a817a43b22a2083b5fd703a9dcc951579331ff 171070 ros-lyrical-robotiq-tactile-sdk-vendor-dbgsym_1.4.1-2026.12.11.16.39_amd64.ddeb
+ dac5dca660b626fce8c36b7af9ece739e88e60c3 10244 ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-2026.12.11.16.39_amd64.buildinfo
+ 127b23bbc58ec28d1684f64fcd431958e06d2da0 37694 ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-2026.12.11.16.39_amd64.deb
+Checksums-Sha256:
+ 9fb2aadc74d4c93909bc2167676fc62e24438dab31fe9a8f40526719fe95ecdd 171070 ros-lyrical-robotiq-tactile-sdk-vendor-dbgsym_1.4.1-2026.12.11.16.39_amd64.ddeb
+ 775b152add613b1ab22c310c67d5cb8a3a7d1a2c6e19dcf39844b89b2cd4773c 10244 ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-2026.12.11.16.39_amd64.buildinfo
+ 314a212227166659070907bf877b4bdc1c1cced636b311bac531f11adc6fb5b9 37694 ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-2026.12.11.16.39_amd64.deb
+Files:
+ a211fd7cb86daf6669cedad96bd1c5e1 171070 debug optional ros-lyrical-robotiq-tactile-sdk-vendor-dbgsym_1.4.1-2026.12.11.16.39_amd64.ddeb
+ 43d842158ae6c83269c6b2afd48f9b7d 10244 misc optional ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-2026.12.11.16.39_amd64.buildinfo
+ 534b004bbcea0c2ac1d75949a1807af2 37694 misc optional ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-2026.12.11.16.39_amd64.deb

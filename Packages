@@ -1,0 +1,323 @@
+Package: ros-lyrical-robotiq-2f-urcap-adapter
+Architecture: amd64
+Version: 0-2026.12.11.16.36
+Priority: optional
+Section: misc
+Maintainer: "David Oberacker" <oberacker@fzi.de>
+Installed-Size: 101
+Depends: ros-lyrical-control-msgs, ros-lyrical-rclpy
+Filename: ./ros-lyrical-robotiq-2f-urcap-adapter_0-2026.12.11.16.36_amd64.deb
+Size: 13710
+MD5sum: 6d4f00d83ead6221fcd96276393649b1
+SHA1: a97ac48359cc40391b15898591937e704dd10dce
+SHA256: 10fc812fd713bec2aee7a1fa25d508a00c52bfdf9b630e636f2ce200d0d658c8
+SHA512: 796c8a6e265030b13de95c042c64242c2f593d75d2799e1be577fa068f88eb25f93448d7e10a0630ac8e5ae63b2dc2af4f34ee4b080e77eed845376d6639bf17
+Homepage: https://index.ros.org/p/robotiq_2f_urcap_adapter/#lyrical
+Description: Direct control interface to the Robotiq 2F gripper URCap via Socket and String Commands
+
+Package: ros-lyrical-robotiq-controllers-dbgsym
+Package-Type: ddeb
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.41
+Auto-Built-Package: debug-symbols
+Priority: optional
+Section: debug
+Source: ros-lyrical-robotiq-controllers
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 3756
+Depends: ros-lyrical-robotiq-controllers (= 1.4.1-2026.12.11.16.41)
+Filename: ./ros-lyrical-robotiq-controllers-dbgsym_1.4.1-2026.12.11.16.41_amd64.ddeb
+Size: 3361182
+MD5sum: fdaa585c65ba5400a14205e417a5c781
+SHA1: ae7ebfc7604870d6dececf4cf11e4502fdaac2ae
+SHA256: 6a356e317f45998c8ba547d355c28c17eb648ae4818d8797c5429d896401cccb
+SHA512: e4a59a552eb9a8382d8d9ffc42d07d0e6a5a6b83f4fbc35256c780e4cf45693e76bd7b9c4a40cab8859aa6e38ff0412a470048c74be52b6dde3c4e2e44b2aa64
+Description: debug symbols for ros-lyrical-robotiq-controllers
+Build-Ids: 1539da288378cacdbde851891218185aeeea6dd4
+
+Package: ros-lyrical-robotiq-controllers
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.41
+Priority: optional
+Section: misc
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 785
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libfmt10 (>= 10.1.1+ds1), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 14), libtinyxml2-11 (>= 11.0.0), ros-lyrical-controller-interface, ros-lyrical-hardware-interface, ros-lyrical-parallel-gripper-controller, ros-lyrical-rclcpp-action, ros-lyrical-realtime-tools, ros-lyrical-robotiq-driver, ros-lyrical-robotiq-msgs, ros-lyrical-sensor-msgs, ros-lyrical-std-srvs, ros-lyrical-tinyxml2-vendor
+Filename: ./ros-lyrical-robotiq-controllers_1.4.1-2026.12.11.16.41_amd64.deb
+Size: 207932
+MD5sum: 242a7958b1b6752276178ecbe27d217e
+SHA1: 7e7afcf301aa329b08c99ed6120b3b6675efa75d
+SHA256: 81b75531eeb73a8130fe3e123ade2d9c7e9476ffc907e27b040651d11aa74360
+SHA512: 4fc618c70fe4653605c96044bd8a05920f0c1111459ed8cd6e22546bbc28e41f938f9758a10ed9b8f7543fe98f92c4e59b28478401e351a0950d9553d61acfec
+Homepage: https://index.ros.org/p/robotiq_controllers/#lyrical
+Description: Controllers for the Robotiq gripper.
+
+Package: ros-lyrical-robotiq-description
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.43
+Priority: optional
+Section: misc
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 20950
+Depends: ros-lyrical-joint-state-broadcaster, ros-lyrical-joint-state-publisher-gui, ros-lyrical-launch, ros-lyrical-launch-ros, ros-lyrical-parallel-gripper-controller, ros-lyrical-robot-state-publisher, ros-lyrical-robotiq-controllers, ros-lyrical-ros2-control, ros-lyrical-rviz2, ros-lyrical-urdf, ros-lyrical-xacro
+Filename: ./ros-lyrical-robotiq-description_1.4.1-2026.12.11.16.43_amd64.deb
+Size: 4912918
+MD5sum: fbcc8cdfc421160c9eddb97ecce9318e
+SHA1: e9771397189ebdc52589e4d60cf156be13d2e8f2
+SHA256: dd8dde7812c70ae1f9c359aa114de574243de6e0169de434d56922304c380f90
+SHA512: 9ad117fdcfbe70c31b0f30cdf01a3d91099e18259e1aa615738da6c80bf8a77413515af20f56b6df513d7ad6cd80d4cfd145b59635ddc191fc210598c7fc21be
+Homepage: https://index.ros.org/p/robotiq_description/#lyrical
+Description: URDF and xacro description package for the Robotiq gripper.
+
+Package: ros-lyrical-robotiq-driver-dbgsym
+Package-Type: ddeb
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.40
+Auto-Built-Package: debug-symbols
+Priority: optional
+Section: debug
+Source: ros-lyrical-robotiq-driver
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 1078
+Depends: ros-lyrical-robotiq-driver (= 1.4.1-2026.12.11.16.40)
+Filename: ./ros-lyrical-robotiq-driver-dbgsym_1.4.1-2026.12.11.16.40_amd64.ddeb
+Size: 937648
+MD5sum: 9a963965bd10212e811886b65571876e
+SHA1: 26f34345d5506e766c97c732cda53f50bf5c85ee
+SHA256: 85cdd598f01b2b9cd94fec67cf39343862ac74823e9394ddacfd8c4ec9c019be
+SHA512: e8728755979ed5bbf2f13e215b7cf93ab751ad514fbb490a7109f3e712e1c6fefbf24a4c4087a5f8ba22ca56c2f72ba42043ba5f5a846d8406dc54fdf0facd30
+Description: debug symbols for ros-lyrical-robotiq-driver
+Build-Ids: 36a2f15fb62ac8e338d81ecf493ae26c4c556504
+
+Package: ros-lyrical-robotiq-driver
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.40
+Priority: optional
+Section: misc
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 486
+Depends: libc6 (>= 2.42), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libfmt10 (>= 10.1.1+ds1), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 14), ros-lyrical-hardware-interface, ros-lyrical-lifecycle-msgs, ros-lyrical-pluginlib, ros-lyrical-rclcpp, ros-lyrical-rclcpp-lifecycle, ros-lyrical-robotiq-grippers-sdk-vendor
+Filename: ./ros-lyrical-robotiq-driver_1.4.1-2026.12.11.16.40_amd64.deb
+Size: 141620
+MD5sum: 78325f9b68ba54a98d2ea4fbb7d7f9f4
+SHA1: 536321c1cd368959db1b28db436b53c256fd0acb
+SHA256: 6d8955a6dcd261381c3f69cb2daa36f5b1173f8e54c592120bf4f87a5d411f25
+SHA512: b6cf23ec78168c0c6571463f5b275629e7f9bdc3476e2d6dbf64029430d5239c81009bb8fab0950a8b5d760936bd53adfcbd81894be3dbd2a92ceb11b6ef30c1
+Homepage: https://index.ros.org/p/robotiq_driver/#lyrical
+Description: ROS2 driver package for the Robotiq gripper.
+
+Package: ros-lyrical-robotiq-grippers-sdk-vendor
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.37
+Priority: optional
+Section: misc
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 639
+Filename: ./ros-lyrical-robotiq-grippers-sdk-vendor_1.4.1-2026.12.11.16.37_amd64.deb
+Size: 123970
+MD5sum: ad17f21dec1da5812460ccfb1f84fa88
+SHA1: 0dc59c73caa30f7cdf6fe89bafb53f24cc9423f5
+SHA256: cb7baa16651f9e5993e2ce22186227cc7a952841c8c8f2eac785e9ec5ab8f577
+SHA512: 627d411671f55a84316abbb83d3ff89de5941e09bb6343554c290042c91dade188006948baf0715e356e8a3ef4577aff69a664db1780486226789a3b8221931e
+Homepage: https://github.com/robotiq/robotiq-sdk/tree/main/grippers
+Description: Builds the Robotiq grippers C++ SDK (github.com/robotiq/robotiq-sdk, grippers/) at a pinned version, for the ROS packages that use it.
+
+Package: ros-lyrical-robotiq-hardware-tests-dbgsym
+Package-Type: ddeb
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.42
+Auto-Built-Package: debug-symbols
+Priority: optional
+Section: debug
+Source: ros-lyrical-robotiq-hardware-tests
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 206
+Depends: ros-lyrical-robotiq-hardware-tests (= 1.4.1-2026.12.11.16.42)
+Filename: ./ros-lyrical-robotiq-hardware-tests-dbgsym_1.4.1-2026.12.11.16.42_amd64.ddeb
+Size: 180506
+MD5sum: 212a56c89b67a5317ff018589a4d7dc1
+SHA1: 5bf746924f0ebac289dc27eb5ef2cc78da4504b0
+SHA256: b2186ed650d21e3bd77d4a8829b95396a3bbcd28788b533ebec8d771d5e19953
+SHA512: 345050eed1e27d8589dc8230f94335b8eaec2e9433e5bcc85c6797893d6b577901ef345368bb1f9909a788596c2a51dc3b260274d5c1036e1649fef197956817
+Description: debug symbols for ros-lyrical-robotiq-hardware-tests
+Build-Ids: 26fdc6a32b02f2c9fa619ae866174e9ad1a17c50
+
+Package: ros-lyrical-robotiq-hardware-tests
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.42
+Priority: optional
+Section: misc
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 82
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 13.1), ros-lyrical-launch, ros-lyrical-launch-ros, ros-lyrical-robotiq-driver
+Filename: ./ros-lyrical-robotiq-hardware-tests_1.4.1-2026.12.11.16.42_amd64.deb
+Size: 17566
+MD5sum: a7c8b4acd0416619ac4621ffd9ab129d
+SHA1: aeff45fb1078ce03614c992d7079167faf89b270
+SHA256: 7ecba67cd9780717989342e9e984a6bf5819a8be5b57cee1a244d0ab30adea0a
+SHA512: 6c0a24baaa31db767a12f84c85d27d137f8b6b649ca14d25ac1ea03f65b389fec44ecd495ef2e1ceb427715f5b985f1f94bd13ed0f664c05c23dff75f554fae8
+Homepage: https://index.ros.org/p/robotiq_hardware_tests/#lyrical
+Description: ROS2 driver for the Robotiq gripper.
+
+Package: ros-lyrical-robotiq-msgs-dbgsym
+Package-Type: ddeb
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.38
+Auto-Built-Package: debug-symbols
+Priority: optional
+Section: debug
+Source: ros-lyrical-robotiq-msgs
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 337
+Depends: ros-lyrical-robotiq-msgs (= 1.4.1-2026.12.11.16.38)
+Filename: ./ros-lyrical-robotiq-msgs-dbgsym_1.4.1-2026.12.11.16.38_amd64.ddeb
+Size: 197652
+MD5sum: bdd93ee708295795542c8cb327501958
+SHA1: fcf41d75659ddd1a46d09ea775b6f69e2e79a9dc
+SHA256: 27a78a0bb50c2bb9253bfede6a99b8b0e24be4ec3d57f97f2bc3653603293793
+SHA512: e869b851c7a0e0d7f6f2a00a07a914a9ac9c060890a31a86401dc638cfb44d1741fed5d06222fcd79b663c36ec0d76db6d97d479ccebf58c1b86ad9fdb0e97ee
+Description: debug symbols for ros-lyrical-robotiq-msgs
+Build-Ids: 0ed485ca18f41179b790cf9529a3a77156b3a78b 11cc4d8f93c712672660056f0a56aa2181bfe86b 344ff67b679cb47cb2bf2718c6786f6d96c571c1 4b8d7b3169366691dcc91d2dc65457da79dc08c7 73e81d2e2779e6e27d2f0620b689e41ac5aa6907 7d388de88230ef30ca858295d94a48e4e06387e7 9ffa34063f961515d51ed72aead61cf307d6f052 dea1f8bbc58b62cf8f0cfd7d2108d1d3152d24e0 eae128ef1880642817c81ec3254d345ba503074b ef4d0697915f2540b0f36d67ffd002f310bb48bb f29766db86aa4ef5c928d4c8fb0f1b297d992315
+
+Package: ros-lyrical-robotiq-msgs
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.38
+Priority: optional
+Section: misc
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 505
+Depends: libc6 (>= 2.4), libgcc-s1 (>= 3.3.1), libpython3.14 (>= 3.14.1), libstdc++6 (>= 13), ros-lyrical-fastcdr, ros-lyrical-rosidl-default-runtime, ros-lyrical-std-msgs
+Filename: ./ros-lyrical-robotiq-msgs_1.4.1-2026.12.11.16.38_amd64.deb
+Size: 49782
+MD5sum: 4243d3445bc857c9da7823a59b5981fc
+SHA1: 37242f4576b5d187d9bfa4f5a05c37a0a61b4c69
+SHA256: 8ad65bc0e3a226d3f8a09a5c1a92edb69b5130b483fa8c00ac7d0ac43998e6e7
+SHA512: 0f8ff822704a8759f6d21578be6ff05e6dfe61a17113cbf10b0b363582babe93b1f799ae85db7f3ce66bda4a569f1fa58e5d2af49ec3e42f38029b940bdda079
+Homepage: https://index.ros.org/p/robotiq_msgs/#lyrical
+Description: Messages for the Robotiq gripper driver and controllers.
+
+Package: ros-lyrical-robotiq-tactile-sdk-vendor-dbgsym
+Package-Type: ddeb
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.39
+Auto-Built-Package: debug-symbols
+Priority: optional
+Section: debug
+Source: ros-lyrical-robotiq-tactile-sdk-vendor
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 199
+Depends: ros-lyrical-robotiq-tactile-sdk-vendor (= 1.4.1-2026.12.11.16.39)
+Filename: ./ros-lyrical-robotiq-tactile-sdk-vendor-dbgsym_1.4.1-2026.12.11.16.39_amd64.ddeb
+Size: 171070
+MD5sum: a211fd7cb86daf6669cedad96bd1c5e1
+SHA1: 52a817a43b22a2083b5fd703a9dcc951579331ff
+SHA256: 9fb2aadc74d4c93909bc2167676fc62e24438dab31fe9a8f40526719fe95ecdd
+SHA512: 87435a55d1c41b593e1a4ce5f31eb9f244a4ed59437c420bf691efe76b76f5cfd50735c0ad1ea7e928a46eab02718fbdc50c36b33bd14959bd8d517e34913546
+Description: debug symbols for ros-lyrical-robotiq-tactile-sdk-vendor
+Build-Ids: 85d4ef4b1dfd96b19b00f3824a19bdcf984ff12d
+
+Package: ros-lyrical-robotiq-tactile-sdk-vendor
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.39
+Priority: optional
+Section: misc
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 175
+Depends: libc6 (>= 2.42), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 13.1)
+Filename: ./ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-2026.12.11.16.39_amd64.deb
+Size: 37694
+MD5sum: 534b004bbcea0c2ac1d75949a1807af2
+SHA1: 127b23bbc58ec28d1684f64fcd431958e06d2da0
+SHA256: 314a212227166659070907bf877b4bdc1c1cced636b311bac531f11adc6fb5b9
+SHA512: 6f3dc27ba461813d4ae17284e7ea5ecee9d79bcc76f735c77eb2314b34eb9fa5fdd220af074abf7f928cef93553bdfb912e375cf7a01f403a3e39dfe278d6a64
+Homepage: https://github.com/robotiq/robotiq-sdk/tree/main/tsf
+Description: Builds the Robotiq tactile sensors C++ SDK (github.com/robotiq/robotiq-sdk, tsf/) at a pinned release, for the ROS packages that use it.
+
+Package: ros-lyrical-robotiq-test-support
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.39
+Priority: optional
+Section: misc
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 57
+Depends: ros-lyrical-ament-cmake-gtest, ros-lyrical-rclcpp, ros-lyrical-rcpputils
+Filename: ./ros-lyrical-robotiq-test-support_1.4.1-2026.12.11.16.39_amd64.deb
+Size: 8888
+MD5sum: 7899d792f379d02f0fa2451dc43dcb8c
+SHA1: f5e359f4a1454e542c04dcafa4835e8e7ccf0b71
+SHA256: 94c204c47eb7b98b8f7e731ab14dc3391239668d2f9ddf42a38a3fcf77a50591
+SHA512: 814f96ec8d6d742baa601a13645f84d22b6d2c974777ce385e3cc1111795e86f855e7bd61a03d783688ab9a0f1508497c541076d4d442ab9f0b5a7447fe1e99b
+Homepage: https://index.ros.org/p/robotiq_test_support/#lyrical
+Description: Shared gtest main for the test suites that create nodes.
+
+Package: ros-lyrical-robotiq-tsf-dbgsym
+Package-Type: ddeb
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.44
+Auto-Built-Package: debug-symbols
+Priority: optional
+Section: debug
+Source: ros-lyrical-robotiq-tsf
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 8339
+Depends: ros-lyrical-robotiq-tsf (= 1.4.1-2026.12.11.16.44)
+Filename: ./ros-lyrical-robotiq-tsf-dbgsym_1.4.1-2026.12.11.16.44_amd64.ddeb
+Size: 6800838
+MD5sum: 0253301d86aea9b6256fd34c9ff54c66
+SHA1: 9030071c46289eb610844fd40d859fea70f29c22
+SHA256: 4b45e5cb5ffa413e97c7a7cf4adb0a4277bcc523a85105598aa920474401ffd2
+SHA512: 138369adf9711aa3110a00b952110d015445708ec2dd82a5806fd74c33c4a3cff2a0d08b8cb4dbcda011627e58ec3fd485388163238e0b492aa831f280eec432
+Description: debug symbols for ros-lyrical-robotiq-tsf
+Build-Ids: 050f90a22299e8c686e61eaaa61eb894fda5d607 0ae7743953d2ec9f1ae8d9d518076d2ae7a2a32f 240379087561ad86f977d7f904a064304bd0a1c8 4312105141b542126eaca17b338e43b58adc95d7 434f2d3a8b0be16ba05aa489b5dbcd261145e8ae 46e65ab3b91a152f86a9e0defeeb4004cc96f741 472e43974e5f7fcba650099b8acd6d296deeb203 5ec5229eca127739c7f3a265d3ff0050e50ac11c 602b70f5a556542f8613e90eda931e43f2375ea8 6105b6fd1d7316550beba2ad677260e93cdebaad 7833e32521c412db6e5d2e299ab90590b90aabb7 88269313e2585a9e56d93b359730b7db4986ff2f 9fc6100417275bac075f20000e9c49056849f78b f9972f2426c34da8306cf827f9dc472e99573d36
+
+Package: ros-lyrical-robotiq-tsf
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.44
+Priority: optional
+Section: misc
+Maintainer: "Robotiq" <ros@robotiq.com>
+Installed-Size: 3656
+Depends: libc6 (>= 2.43), libgcc-s1 (>= 3.3.1), libpython3.14 (>= 3.14.1), libstdc++6 (>= 14), ros-lyrical-fastcdr, libeigen3-dev, python3-numpy, ros-lyrical-ament-index-cpp, ros-lyrical-geometry-msgs, ros-lyrical-launch, ros-lyrical-launch-ros, ros-lyrical-rclcpp, ros-lyrical-rclpy, ros-lyrical-robotiq-description, ros-lyrical-robotiq-tactile-sdk-vendor, ros-lyrical-rosidl-default-generators, ros-lyrical-rosidl-default-runtime, ros-lyrical-rviz2, ros-lyrical-sensor-msgs, ros-lyrical-std-msgs, ros-lyrical-tf2-ros, ros-lyrical-visualization-msgs
+Filename: ./ros-lyrical-robotiq-tsf_1.4.1-2026.12.11.16.44_amd64.deb
+Size: 430500
+MD5sum: dbe2a2c5c4ac089a9e46dfa7d54e3c8e
+SHA1: 9c35763a44328c5e1ee3873715df7a776407e788
+SHA256: c655076085301b413d38fe32eada825d1021fd3c139925a99c6efa8c0dc386fc
+SHA512: d7b83f88a97c1e8a7262ed973607d90ed502cbb2f4977d0e433fef136ec6042836b205cffd0ae75d2c4e2696abb521a133bb930cf9c09575ab66824145138a19
+Homepage: https://github.com/ets-laboratory/tactilesensors4
+Description: ROS 2 tactile sensing package for the Robotiq TSF-85 (Humble, Jazzy, Lyrical).
+
+Package: ros-lyrical-ur-robotiq-bringup
+Architecture: amd64
+Version: 0-2026.12.11.16.47
+Priority: optional
+Section: misc
+Maintainer: "Christian Rauch" <Christian.Rauch@unileoben.ac.at>
+Installed-Size: 55
+Depends: ros-lyrical-launch-ros, ros-lyrical-robotiq-2f-urcap-adapter, ros-lyrical-ur-moveit-config, ros-lyrical-ur-robot-driver, ros-lyrical-ur-robotiq-description
+Filename: ./ros-lyrical-ur-robotiq-bringup_0-2026.12.11.16.47_amd64.deb
+Size: 8182
+MD5sum: eead85418282d071356437b55f04c031
+SHA1: 41342f44c871b8526eac84d0d9cef91c8ceb7449
+SHA256: 973644ab12a4248504fe7b01678af7955adb53a397a2d436fa27b6173856ce48
+SHA512: f6fb4ae1c523f250941abe5513cb49929b595d0364a3f00ab1517569ed97b104b2375d10838082f71e29121234bc22b38f034b254f9e5d72c50065b4c533a2c3
+Homepage: https://index.ros.org/p/ur_robotiq_bringup/#lyrical
+Description: TODO: Package description
+
+Package: ros-lyrical-ur-robotiq-description
+Architecture: amd64
+Version: 0-2026.12.11.16.46
+Priority: optional
+Section: misc
+Maintainer: "Christian Rauch" <Christian.Rauch@unileoben.ac.at>
+Installed-Size: 53
+Depends: ros-lyrical-robotiq-description, ros-lyrical-ur-description, ros-lyrical-ur-robot-driver
+Filename: ./ros-lyrical-ur-robotiq-description_0-2026.12.11.16.46_amd64.deb
+Size: 6572
+MD5sum: f7ce9daf33735ccedffdae2186cceec2
+SHA1: 79e28647bde30f6755bfe7d1f6017e1a35287203
+SHA256: 125bd6a3562da9741ebd4e30910125ec2a654aa7b6f79ea18067815d3597de2e
+SHA512: 94797ade72db6f43ec2874d7729b7fd0aabee8b7f045a45a0b04c0add33109014639c27e5ede1005c74da100f5df8bfeb71846da1c7ee5cb0515223b61c0e839
+Homepage: https://index.ros.org/p/ur_robotiq_description/#lyrical
+Description: TODO: Package description
+

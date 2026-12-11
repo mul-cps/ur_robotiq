@@ -1,0 +1,26 @@
+Format: 1.8
+Date: Tue, 24 Nov 2026 00:00:00 -0000
+Source: ros-lyrical-robotiq-grippers-sdk-vendor
+Binary: ros-lyrical-robotiq-grippers-sdk-vendor
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.37
+Distribution: resolute
+Urgency: high
+Maintainer: "Robotiq" <ros@robotiq.com>
+Changed-By: "Robotiq" <ros@robotiq.com>
+Description:
+ ros-lyrical-robotiq-grippers-sdk-vendor - Builds the Robotiq grippers C++ SDK (github.com/robotiq/robotiq-s
+Changes:
+ ros-lyrical-robotiq-grippers-sdk-vendor (1.4.1-2026.12.11.16.37) resolute; urgency=high
+ .
+   * Builds robotiq-sdk v3.2.0.
+Checksums-Sha1:
+ 1baf8fe0b75ffd1d905a09ad00738064dd649ddc 9803 ros-lyrical-robotiq-grippers-sdk-vendor_1.4.1-2026.12.11.16.37_amd64.buildinfo
+ 0dc59c73caa30f7cdf6fe89bafb53f24cc9423f5 123970 ros-lyrical-robotiq-grippers-sdk-vendor_1.4.1-2026.12.11.16.37_amd64.deb
+Checksums-Sha256:
+ f62f3a72f9e3d75c7ff6559007bc8501dd5ba712736706b703a1320727383a4f 9803 ros-lyrical-robotiq-grippers-sdk-vendor_1.4.1-2026.12.11.16.37_amd64.buildinfo
+ cb7baa16651f9e5993e2ce22186227cc7a952841c8c8f2eac785e9ec5ab8f577 123970 ros-lyrical-robotiq-grippers-sdk-vendor_1.4.1-2026.12.11.16.37_amd64.deb
+Files:
+ 55640e9ea3bb4ac7b9ba2fa9f8344af3 9803 misc optional ros-lyrical-robotiq-grippers-sdk-vendor_1.4.1-2026.12.11.16.37_amd64.buildinfo
+ ad17f21dec1da5812460ccfb1f84fa88 123970 misc optional ros-lyrical-robotiq-grippers-sdk-vendor_1.4.1-2026.12.11.16.37_amd64.deb

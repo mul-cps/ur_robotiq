@@ -1,0 +1,26 @@
+Format: 1.8
+Date: Tue, 24 Nov 2026 00:00:00 -0000
+Source: ros-lyrical-robotiq-description
+Binary: ros-lyrical-robotiq-description
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: amd64
+Version: 1.4.1-2026.12.11.16.43
+Distribution: resolute
+Urgency: high
+Maintainer: "Robotiq" <ros@robotiq.com>
+Changed-By: "Robotiq" <ros@robotiq.com>
+Description:
+ ros-lyrical-robotiq-description - URDF and xacro description package for the Robotiq gripper.
+Changes:
+ ros-lyrical-robotiq-description (1.4.1-2026.12.11.16.43) resolute; urgency=high
+ .
+   * First release on the ROS build farm. Earlier releases: https://github.com/robotiq/robotiq-ros/releases
+Checksums-Sha1:
+ 5914718f40d11c1f10d526eb1aa9fe6723ae8a67 12175 ros-lyrical-robotiq-description_1.4.1-2026.12.11.16.43_amd64.buildinfo
+ e9771397189ebdc52589e4d60cf156be13d2e8f2 4912918 ros-lyrical-robotiq-description_1.4.1-2026.12.11.16.43_amd64.deb
+Checksums-Sha256:
+ f8a9fea4810a69772df873697fa7695b9bfa6e09229c544913308e2bc8cb918f 12175 ros-lyrical-robotiq-description_1.4.1-2026.12.11.16.43_amd64.buildinfo
+ dd8dde7812c70ae1f9c359aa114de574243de6e0169de434d56922304c380f90 4912918 ros-lyrical-robotiq-description_1.4.1-2026.12.11.16.43_amd64.deb
+Files:
+ a56b5b84bc2409e914517b5d4c6aef13 12175 misc optional ros-lyrical-robotiq-description_1.4.1-2026.12.11.16.43_amd64.buildinfo
+ fbcc8cdfc421160c9eddb97ecce9318e 4912918 misc optional ros-lyrical-robotiq-description_1.4.1-2026.12.11.16.43_amd64.deb

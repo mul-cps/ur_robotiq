@@ -1,0 +1,13 @@
+repositories:
+  src/robotiq-ros:
+    type: git
+    url: https://github.com/robotiq/robotiq-ros.git
+    version: 2aa9724d6f74a24595ae1eadd9eae0176d447966
+  src/robotiq_2f_urcap_adapter:
+    type: git
+    url: https://github.com/mul-cps/robotiq_2f_urcap_adapter.git
+    version: 3b0bf80f4a7cb1fafcbbf2a8e639936890486c9d
+  src/ur_robotiq:
+    type: git
+    url: https://github.com/mul-cps/ur_robotiq.git
+    version: 77cfcf46503ab059fd40769eb523e1fe7e81b794
