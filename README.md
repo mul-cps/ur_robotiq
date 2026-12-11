@@ -10,7 +10,7 @@ The PC and robot communicate via the [UR Client Library](https://github.com/Univ
 
 Install and set up the URCaps:
 1. [`External Control URCap`](https://docs.universal-robots.com/Universal_Robots_ROS_Documentation/rolling/doc/ur_client_library/doc/setup/robot_setup.html#urcap-installation)
-2. [`Robotiq Gripper URCap`](https://blog.robotiq.com/knowledge/how-to-install-or-uninstall-a-urcap)
+2. [`ToolComm Forwarder URCap`](https://github.com/UniversalRobots/Universal_Robots_ToolComm_Forwarder_URCap)
 
 
 ### 1.2 PC
@@ -41,11 +41,11 @@ Install the [Universal_Robots ROS 2 driver](https://github.com/UniversalRobots/U
 sudo apt install ros-lyrical-ur
 ```
 
-Install the [`robotiq_2f_urcap_adapter` package](https://github.com/mul-cps/robotiq_2f_urcap_adapter):
+Install the [Robotiq ROS 2 driver](https://github.com/robotiq/robotiq-ros):
 ```sh
-echo "deb [trusted=yes] https://raw.githubusercontent.com/mul-cps/robotiq_2f_urcap_adapter/resolute-lyrical-amd64/ ./" | sudo tee /etc/apt/sources.list.d/mul-cps_robotiq_2f_urcap_adapter-resolute-lyrical-amd64.list
+echo "deb [trusted=yes] https://raw.githubusercontent.com/mul-cps/ur_robotiq/resolute-lyrical-amd64/ ./" | sudo tee /etc/apt/sources.list.d/mul-cps_ur_robotiq-resolute-lyrical-amd64.list
 sudo apt update
-sudo apt install ros-lyrical-robotiq-2f-urcap-adapter
+sudo apt install ros-lyrical-robotiq-driver ros-lyrical-robotiq-controllers ros-lyrical-robotiq-description
 ```
 
 
@@ -127,28 +127,28 @@ You are now able to command the robot using the `ur_manipulator` planning group:
 
 ### 2.4 Gripper
 
-To control the Robotiq 2F-140 gripper, install the `robotiq_2f_urcap_adapter` package from
-https://github.com/mul-cps/robotiq_2f_urcap_adapter and run the instructions there to start the node:
+The Robotiq 2F-140 gripper is controlled via the `ros2_control` hardware component and controllers from [robotiq-ros](https://github.com/robotiq/robotiq-ros). It is connected to the tool communication interface at `/tmp/ttyUR` and started together with the robot by the launch file in [2.5](#25-launch-files).
+
+Open and close the gripper via the `normalized_gripper_cmd` action, with positions from `0` (open) to `1` (closed):
 ```sh
-ros2 launch robotiq_2f_urcap_adapter robotiq_2f140_urcap_adapter_launch.py robot_ip:=192.168.56.101
-```
-and open/close the gripper:
-```sh
-# close (width 0 cm)
-ros2 action send_goal -f /robotiq_urcap_adapter/gripper_command \
-    control_msgs/action/GripperCommand \
-    "{ command: { position: 0, max_effort: 125 }}"
-# open (with 0.14 cm)
-ros2 action send_goal -f /robotiq_urcap_adapter/gripper_command \
-    control_msgs/action/GripperCommand \
-    "{ command: { position: 0.14, max_effort: 125 }}"
+# close
+ros2 action send_goal -f /robotiq_gripper_controller/normalized_gripper_cmd \
+    control_msgs/action/ParallelGripperCommand \
+    "{command: {name: [finger_joint], position: [1.0]}}"
+# open
+ros2 action send_goal -f /robotiq_gripper_controller/normalized_gripper_cmd \
+    control_msgs/action/ParallelGripperCommand \
+    "{command: {name: [finger_joint], position: [0.0]}}"
 ```
 
-The `control_msgs/action/GripperCommand` has two parameters:
-1. `position`: the width of the gripper in metre [0, 0.14]
-2. `max_effort`: the maximum grasp force in Netwon [10, 125]
+The normalized position is approximately linear in the grasp width, i.e. `position = 1 - width / 0.14` for the 2F-140 with a stroke of 0.14 m. For example, to set a grasp width of 7 cm:
+```sh
+ros2 action send_goal -f /robotiq_gripper_controller/normalized_gripper_cmd \
+    control_msgs/action/ParallelGripperCommand \
+    "{command: {name: [finger_joint], position: [0.5]}}"
+```
 
-Those values must be in the valid range for the gripper, i.e. the Robotiq 2F-140 in this case.
+The `gripper_cmd` action of the same controller takes the `finger_joint` position in radian instead, from `0` (open) to `0.77` (closed). The gripper's status is published on `/robotiq_gripper_status_broadcaster/status`.
 
 
 ### 2.5 Launch Files
@@ -158,7 +158,18 @@ This repo contains launch files for conveniently starting all nodes at once:
 ros2 launch ur_robotiq_bringup ur_robotiq.launch.py
 ```
 
-This launch file can be used with `use_mock_hardware:=true` to launch a `mock_components/GenericSystem` without a real robot and test MoveIt:
+This starts the UR driver with tool communication, the gripper and its controllers, and MoveIt with RViz. The gripper is activated once the robot is connected. To verify, `ros2 control list_hardware_components` should list `ur3e` and `RobotiqGripperHardwareInterface` with `label=active`.
+
+If the gripper could not be activated, e.g. since it was not powered yet after booting the robot, restart the launch file.
+
+Activating the gripper interrupts the `External Control` program on the robot, which the launch file therefore sends again afterwards. If the program stopped, e.g. MoveIt reports `CONTROL_FAILED` or `Cannot push a new trajectory while another is being executed`, and `/speed_scaling_state_broadcaster/speed_scaling` is `0`, send the program again manually:
+```sh
+ros2 service call /io_and_status_controller/resend_robot_program std_srvs/srv/Trigger
+```
+
+The controllers are configured by the controller files of `ur_robot_driver` and `robotiq_description`, extended by [`ur_robotiq_controllers.yaml`](ur_robotiq_description/config/ur_robotiq_controllers.yaml).
+
+This launch file can be used with `use_mock_hardware:=true` to launch a `mock_components/GenericSystem` for the robot and the gripper without a real robot and test MoveIt:
 ```sh
 ros2 launch ur_robotiq_bringup ur_robotiq.launch.py use_mock_hardware:=true
 ```
