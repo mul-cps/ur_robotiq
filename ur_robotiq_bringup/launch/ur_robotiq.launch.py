@@ -4,7 +4,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import LaunchConfiguration, NotSubstitution, PathJoinSubstitution
 from launch_ros.substitutions import FindPackageShare
 
 
@@ -30,6 +30,8 @@ def generate_launch_description():
             ),
             "headless_mode": "true",
             "launch_dashboard_client": "true",
+            # expose the tool's RS485 interface at /tmp/ttyUR
+            "use_tool_communication": NotSubstitution(use_mock_hardware),
             "launch_rviz": "false",
         }.items(),
     )

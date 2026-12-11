@@ -74,11 +74,15 @@ ros2 launch ur_robot_driver ur_control.launch.py \
     ur_type:=ur3e \
     headless_mode:=True \
     launch_dashboard_client:=True \
+    use_tool_communication:=true \
+    tool_voltage:=24 \
     launch_rviz:=false \
     robot_ip:=192.168.56.101
 ```
 
 Since we set `headless_mode:=True`, the `External Control URCap` will start automatically.
+
+With `use_tool_communication:=true`, the RS485 interface of the tool flange is available at `/tmp/ttyUR`. `tool_voltage:=24` powers the device at the tool flange, e.g. the gripper.
 
 With `launch_dashboard_client:=True` we are able to start and stop the robot via service calls:
 ```sh
