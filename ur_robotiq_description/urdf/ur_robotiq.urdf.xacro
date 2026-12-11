@@ -14,12 +14,13 @@
     default="$(find ur_description)/config/$(arg ur_type)/physical_parameters.yaml" />
   <xacro:arg name="visual_parameters_file"
     default="$(find ur_description)/config/$(arg ur_type)/visual_parameters.yaml" />
-  <xacro:arg name="use_fake_hardware" default="false" />
 
   <xacro:arg name="robot_ip" default="0.0.0.0" />
   <xacro:arg name="script_filename" default=""/>
   <xacro:arg name="output_recipe_filename" default=""/>
   <xacro:arg name="input_recipe_filename" default=""/>
+
+  <xacro:arg name="robotiq_com_port" default="/tmp/ttyUR" />
 
   <link name="world" />
 
@@ -62,10 +63,10 @@
     name="RobotiqGripperHardwareInterface"
     prefix="$(arg tf_prefix)"
     parent="$(arg tf_prefix)tool0"
-    include_ros2_control="false"
-    use_fake_hardware="$(arg use_fake_hardware)"
+    include_ros2_control="true"
+    use_fake_hardware="$(arg use_mock_hardware)"
+    com_port="$(arg robotiq_com_port)"
   >
     <origin />
   </xacro:robotiq_gripper>
-
 </robot>

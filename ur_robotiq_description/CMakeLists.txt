@@ -13,7 +13,7 @@ find_package(ament_cmake REQUIRED)
 
 
 install(DIRECTORY
-  urdf srdf
+  urdf srdf config
   DESTINATION share/${PROJECT_NAME}/
 )
 

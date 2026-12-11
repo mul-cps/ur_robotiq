@@ -1,0 +1,37 @@
+# Additions to the controller configurations of ur_robot_driver (config/ur_controllers.yaml) and
+# robotiq_description (config/robotiq_controllers.yaml) for the gripper at the UR's tool flange.
+# ur_robotiq_bringup/launch/ur_robotiq.launch.py passes this file to all nodes.
+
+controller_manager:
+  ros__parameters:
+    # The gripper talks through the UR tool communication device (/tmp/ttyUR), which only works
+    # once the UR hardware is configured. The controller manager configures components in
+    # unspecified order, so keep the gripper unconfigured here and activate it with the
+    # hardware_spawner afterwards.
+    hardware_components_initial_state:
+      unconfigured:
+        - RobotiqGripperHardwareInterface
+
+    # The gripper's controllers. robotiq_description declares their types for its own
+    # controller manager only.
+    robotiq_joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    robotiq_gripper_controller:
+      type: robotiq_controllers/GripperActionController
+    robotiq_activation_controller:
+      type: robotiq_controllers/RobotiqActivationController
+    robotiq_gripper_status_broadcaster:
+      type: robotiq_controllers/GripperStatusBroadcaster
+    robotiq_normalized_position_broadcaster:
+      type: robotiq_controllers/NormalizedPositionBroadcaster
+
+# The joint_state_broadcaster of the UR only publishes the joints that are available when it is
+# activated, i.e. not the gripper's. finger_joint is published separately once the gripper is
+# active.
+robotiq_joint_state_broadcaster:
+  ros__parameters:
+    joints:
+      - finger_joint
+    interfaces:
+      - position
+      - velocity

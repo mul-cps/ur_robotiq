@@ -1,11 +1,46 @@
-"""Start a UR robot with a Robotiq gripper at its tool flange, and MoveIt."""
+"""Start a UR robot with a Robotiq gripper at its tool flange, and MoveIt.
+
+The controllers are configured by the controller configurations of ur_robot_driver and
+robotiq_description. ur_robotiq_controllers.yaml only adds what is specific to the combination
+of both and is passed to all nodes, of which only the controller manager and the gripper's
+controllers use it.
+
+The gripper communicates via the UR tool communication device (/tmp/ttyUR), which only works
+once the UR hardware is configured. The controller manager configures hardware components in
+unspecified order, hence the gripper is kept 'unconfigured' at startup
+(hardware_components_initial_state in ur_robotiq_controllers.yaml) and activated by the
+hardware spawner. The controller manager only offers its services after it finished setting
+the initial state of all hardware components, i.e. once the hardware spawner reaches it, the UR
+hardware has been configured.
+
+The gripper's controllers need its state interfaces and are therefore only spawned once the
+gripper hardware is active.
+"""
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
-from launch.conditions import UnlessCondition
+from launch.actions import (
+    DeclareLaunchArgument,
+    IncludeLaunchDescription,
+    RegisterEventHandler,
+    SetLaunchConfiguration,
+)
+from launch.conditions import IfCondition, UnlessCondition
+from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, NotSubstitution, PathJoinSubstitution
+from launch_ros.actions import Node, SetParametersFromFile
+from launch_ros.parameter_descriptions import ParameterFile
 from launch_ros.substitutions import FindPackageShare
+
+GRIPPER_HARDWARE = "RobotiqGripperHardwareInterface"
+
+GRIPPER_CONTROLLERS = [
+    "robotiq_joint_state_broadcaster",
+    "robotiq_gripper_status_broadcaster",
+    "robotiq_normalized_position_broadcaster",
+    "robotiq_activation_controller",
+    "robotiq_gripper_controller",
+]
 
 
 def generate_launch_description():
@@ -14,6 +49,7 @@ def generate_launch_description():
     use_mock_hardware = LaunchConfiguration("use_mock_hardware")
 
     description_package = FindPackageShare("ur_robotiq_description")
+    robotiq_config = PathJoinSubstitution([FindPackageShare("robotiq_description"), "config"])
 
     ur_control = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -36,6 +72,36 @@ def generate_launch_description():
         }.items(),
     )
 
+    gripper_hardware_spawner = Node(
+        package="controller_manager",
+        executable="hardware_spawner",
+        name="robotiq_hardware_spawner",
+        arguments=["--activate", GRIPPER_HARDWARE],
+        output="screen",
+    )
+
+    def gripper_controllers_spawner(condition, config):
+        # The spawner passes its own parameter files on to the controllers.
+        return Node(
+            package="controller_manager",
+            executable="spawner",
+            name="robotiq_controllers_spawner",
+            parameters=[
+                ParameterFile(PathJoinSubstitution([robotiq_config, config]), allow_substs=True)
+            ],
+            arguments=GRIPPER_CONTROLLERS,
+            output="screen",
+            condition=condition,
+        )
+
+    gripper_controllers_spawners = [
+        gripper_controllers_spawner(UnlessCondition(use_mock_hardware), "robotiq_controllers.yaml"),
+        # The mock hardware does not provide the gripper's object_status state interface.
+        gripper_controllers_spawner(
+            IfCondition(use_mock_hardware), "robotiq_controllers.mock.yaml"
+        ),
+    ]
+
     moveit = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             PathJoinSubstitution(
@@ -50,20 +116,6 @@ def generate_launch_description():
         }.items(),
     )
 
-    gripper = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            PathJoinSubstitution(
-                [
-                    FindPackageShare("robotiq_2f_urcap_adapter"),
-                    "launch",
-                    "robotiq_2f140_urcap_adapter_launch.py",
-                ]
-            )
-        ),
-        launch_arguments={"robot_ip": robot_ip}.items(),
-        condition=UnlessCondition(use_mock_hardware),
-    )
-
     return LaunchDescription(
         [
             DeclareLaunchArgument("ur_type", default_value="ur3e", description="Type of UR robot."),
@@ -73,10 +125,24 @@ def generate_launch_description():
             DeclareLaunchArgument(
                 "use_mock_hardware",
                 default_value="false",
-                description="Use mock hardware for the UR robot.",
+                description="Use mock hardware for the UR robot and the gripper.",
+            ),
+            # substituted in robotiq_description's controller configurations
+            SetLaunchConfiguration("gripper_joint", "finger_joint"),
+            SetLaunchConfiguration("gripper_goal_tolerance", "0.02"),
+            SetParametersFromFile(
+                PathJoinSubstitution([description_package, "config", "ur_robotiq_controllers.yaml"])
             ),
             ur_control,
+            gripper_hardware_spawner,
+            # The hardware spawner also exits successfully when activating the hardware failed.
+            # In that case, the controllers spawner reports the missing state interfaces.
+            RegisterEventHandler(
+                OnProcessExit(
+                    target_action=gripper_hardware_spawner,
+                    on_exit=gripper_controllers_spawners,
+                )
+            ),
             moveit,
-            gripper,
         ]
     )
