@@ -15,11 +15,16 @@ hardware has been configured.
 
 The gripper's controllers need its state interfaces and are therefore only spawned once the
 gripper hardware is active.
+
+Activating the gripper blocks the controller manager for about two seconds, during which the
+UR's External Control program receives no commands, times out and stops. The program is
+therefore sent again once the gripper is active.
 """
 
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
+    ExecuteProcess,
     IncludeLaunchDescription,
     RegisterEventHandler,
     SetLaunchConfiguration,
@@ -102,6 +107,21 @@ def generate_launch_description():
         ),
     ]
 
+    # io_and_status_controller rejects the request until the spawner of ur_control activated it.
+    resend_robot_program = ExecuteProcess(
+        name="resend_robot_program",
+        cmd=[
+            "bash",
+            "-c",
+            "for i in $(seq 30); do"
+            " ros2 service call /io_and_status_controller/resend_robot_program"
+            " std_srvs/srv/Trigger | grep -q success=True && exit 0; sleep 1;"
+            " done; echo 'Could not resend the robot program'; exit 1",
+        ],
+        output="screen",
+        condition=UnlessCondition(use_mock_hardware),
+    )
+
     moveit = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             PathJoinSubstitution(
@@ -140,7 +160,7 @@ def generate_launch_description():
             RegisterEventHandler(
                 OnProcessExit(
                     target_action=gripper_hardware_spawner,
-                    on_exit=gripper_controllers_spawners,
+                    on_exit=[*gripper_controllers_spawners, resend_robot_program],
                 )
             ),
             moveit,
