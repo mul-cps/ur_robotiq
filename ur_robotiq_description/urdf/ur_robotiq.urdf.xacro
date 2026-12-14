@@ -66,6 +66,7 @@
     include_ros2_control="true"
     use_fake_hardware="$(arg use_mock_hardware)"
     com_port="$(arg robotiq_com_port)"
+    asynchronous_activation="true"
   >
     <origin />
   </xacro:robotiq_gripper>
