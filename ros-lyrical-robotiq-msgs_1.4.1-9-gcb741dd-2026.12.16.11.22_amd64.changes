@@ -1,0 +1,29 @@
+Format: 1.8
+Date: Tue, 24 Nov 2026 00:00:00 -0000
+Source: ros-lyrical-robotiq-msgs
+Binary: ros-lyrical-robotiq-msgs
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: amd64
+Version: 1.4.1-9-gcb741dd-2026.12.16.11.22
+Distribution: resolute
+Urgency: high
+Maintainer: "Robotiq" <ros@robotiq.com>
+Changed-By: "Robotiq" <ros@robotiq.com>
+Description:
+ ros-lyrical-robotiq-msgs - Messages for the Robotiq gripper driver and controllers.
+Changes:
+ ros-lyrical-robotiq-msgs (1.4.1-9-gcb741dd-2026.12.16.11.22) resolute; urgency=high
+ .
+   * First release on the ROS build farm. Earlier releases: https://github.com/robotiq/robotiq-ros/releases
+Checksums-Sha1:
+ c4cf7a4fbf18b350572664455c5336901ebed995 197674 ros-lyrical-robotiq-msgs-dbgsym_1.4.1-9-gcb741dd-2026.12.16.11.22_amd64.ddeb
+ c03d0506bdea0de688eb60a64e0ad34c94ca9db0 15666 ros-lyrical-robotiq-msgs_1.4.1-9-gcb741dd-2026.12.16.11.22_amd64.buildinfo
+ c024b2a0e380de237b4e93cf7007d97310a5613c 50190 ros-lyrical-robotiq-msgs_1.4.1-9-gcb741dd-2026.12.16.11.22_amd64.deb
+Checksums-Sha256:
+ 8e18ebd5402041871381e4aedbb826304ac95af931e99ddf18a3ab47323e8a4a 197674 ros-lyrical-robotiq-msgs-dbgsym_1.4.1-9-gcb741dd-2026.12.16.11.22_amd64.ddeb
+ c88c1ed441a2d391808b8adcc08a916c719d61276c560eb7844a8728d8f13883 15666 ros-lyrical-robotiq-msgs_1.4.1-9-gcb741dd-2026.12.16.11.22_amd64.buildinfo
+ 0d0a56cbbc100574125d53d4a98f354332f303d9393fbf4d94d23698e393ca65 50190 ros-lyrical-robotiq-msgs_1.4.1-9-gcb741dd-2026.12.16.11.22_amd64.deb
+Files:
+ 7cc09ba2b673fe3c393ee6628962ec3e 197674 debug optional ros-lyrical-robotiq-msgs-dbgsym_1.4.1-9-gcb741dd-2026.12.16.11.22_amd64.ddeb
+ 3859e5334871a0c20c68537d7ac16377 15666 misc optional ros-lyrical-robotiq-msgs_1.4.1-9-gcb741dd-2026.12.16.11.22_amd64.buildinfo
+ 050a911ca4ef25dced20da9abc2c1377 50190 misc optional ros-lyrical-robotiq-msgs_1.4.1-9-gcb741dd-2026.12.16.11.22_amd64.deb

@@ -1,0 +1,24 @@
+Format: 1.8
+Date: Tue, 24 Nov 2026 00:00:00 -0000
+Source: ros-lyrical-robotiq-test-support
+Binary: ros-lyrical-robotiq-test-support
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: amd64
+Version: 1.4.1-9-gcb741dd-2026.12.16.11.24
+Distribution: resolute
+Urgency: high
+Maintainer: "Robotiq" <ros@robotiq.com>
+Changed-By: "Robotiq" <ros@robotiq.com>
+Description:
+ ros-lyrical-robotiq-test-support - Shared gtest main for the test suites that create nodes.
+Changes:
+ ros-lyrical-robotiq-test-support (1.4.1-9-gcb741dd-2026.12.16.11.24) resolute; urgency=high
+Checksums-Sha1:
+ 0a74e04b8bdbec2012382ddeed6b9b423199faa8 17916 ros-lyrical-robotiq-test-support_1.4.1-9-gcb741dd-2026.12.16.11.24_amd64.buildinfo
+ fc75c72bf57d01827f884b713816146c45a3b6f5 8902 ros-lyrical-robotiq-test-support_1.4.1-9-gcb741dd-2026.12.16.11.24_amd64.deb
+Checksums-Sha256:
+ f6e8e050abe03da8d2af73d0329afed187102be8ac644e5746141e451953ce56 17916 ros-lyrical-robotiq-test-support_1.4.1-9-gcb741dd-2026.12.16.11.24_amd64.buildinfo
+ 9dc94776a8a389e4a2519fb56c74342237fc65599f4355f0aba9ed9c575244b3 8902 ros-lyrical-robotiq-test-support_1.4.1-9-gcb741dd-2026.12.16.11.24_amd64.deb
+Files:
+ fa704f6e583c97bee01e5dc3e463ea43 17916 misc optional ros-lyrical-robotiq-test-support_1.4.1-9-gcb741dd-2026.12.16.11.24_amd64.buildinfo
+ 645bf1432c19f8542a6d45d92932aea6 8902 misc optional ros-lyrical-robotiq-test-support_1.4.1-9-gcb741dd-2026.12.16.11.24_amd64.deb

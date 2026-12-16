@@ -1,0 +1,29 @@
+Format: 1.8
+Date: Tue, 24 Nov 2026 00:00:00 -0000
+Source: ros-lyrical-robotiq-tactile-sdk-vendor
+Binary: ros-lyrical-robotiq-tactile-sdk-vendor
+Built-For-Profiles: derivative.ubuntu noudeb
+Architecture: amd64
+Version: 1.4.1-9-gcb741dd-2026.12.16.11.23
+Distribution: resolute
+Urgency: high
+Maintainer: "Robotiq" <ros@robotiq.com>
+Changed-By: "Robotiq" <ros@robotiq.com>
+Description:
+ ros-lyrical-robotiq-tactile-sdk-vendor - Builds the Robotiq tactile sensors C++ SDK (github.com/robotiq/ro
+Changes:
+ ros-lyrical-robotiq-tactile-sdk-vendor (1.4.1-9-gcb741dd-2026.12.16.11.23) resolute; urgency=high
+ .
+   * Builds robotiq-sdk v3.2.0, whose TSF-85 SDK uses the grippers' serial transport instead of libserialport. The ``libserialport-dev`` dependency is gone, so the package also installs on RHEL 8.
+Checksums-Sha1:
+ b36df703db5e99cb49ffc394e5d4021ce853a7d9 180360 ros-lyrical-robotiq-tactile-sdk-vendor-dbgsym_1.4.1-9-gcb741dd-2026.12.16.11.23_amd64.ddeb
+ f33b51325199532f68bdf5623425e714a374ab8f 10353 ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-9-gcb741dd-2026.12.16.11.23_amd64.buildinfo
+ 938e50f297675d28bcae172b22173bb081c334a9 41830 ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-9-gcb741dd-2026.12.16.11.23_amd64.deb
+Checksums-Sha256:
+ 46f21795d7d939388bbbb0733412c9f4aa8377cb7e8e07e6743f1c88fb75ba58 180360 ros-lyrical-robotiq-tactile-sdk-vendor-dbgsym_1.4.1-9-gcb741dd-2026.12.16.11.23_amd64.ddeb
+ b2924713e9f3061be49990efcb4705291cf5d372546eb5f97adf824d51cbc0a0 10353 ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-9-gcb741dd-2026.12.16.11.23_amd64.buildinfo
+ 204adc4d25fc2a32adf3c0ec4e8e9b4beeb29f1eeba10d5692a124590ff9c7ea 41830 ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-9-gcb741dd-2026.12.16.11.23_amd64.deb
+Files:
+ 963b7b837d287d8b22c283bd84a4652a 180360 debug optional ros-lyrical-robotiq-tactile-sdk-vendor-dbgsym_1.4.1-9-gcb741dd-2026.12.16.11.23_amd64.ddeb
+ f9dfb41ec59a2ced9bdadf0b66863215 10353 misc optional ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-9-gcb741dd-2026.12.16.11.23_amd64.buildinfo
+ 18cf772e1b243a94f1ccc970ae86777f 41830 misc optional ros-lyrical-robotiq-tactile-sdk-vendor_1.4.1-9-gcb741dd-2026.12.16.11.23_amd64.deb
